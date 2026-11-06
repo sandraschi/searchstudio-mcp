@@ -191,7 +191,7 @@ async def api_provider_keys_test(request):
     """POST {name}: spend one minimal call to check the key is valid.
 
     Uses the resolved key (env first, stored file second) for a limit=1
-    probe query. Only the keyed search providers support it (Tavily/Exa/Brave).
+    probe query. Only the keyed search providers support it (Tavily/Exa/Brave/Decodo).
     """
     from .config import resolve_key
 
@@ -216,6 +216,11 @@ async def api_provider_keys_test(request):
 
         key, source = resolve_key(settings, name)
         provider = BraveProvider(api_key=key)
+    elif name == "DECODO_API_KEY":
+        from .providers.decodo import DecodoProvider
+
+        key, source = resolve_key(settings, name)
+        provider = DecodoProvider(api_key=key)
     else:
         return JSONResponse(
             {"success": False, "error": f"no live test for {name or '(empty)'}"},

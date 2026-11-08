@@ -14,7 +14,7 @@ crawler, and not an answer engine (summarizing results is planned, not built).
 |----------|--------|
 | Do I need an account? | No. Keyless providers work with zero signup |
 | Free tier? | Yes: OpenSERP-local, DuckDuckGo, Wikipedia and arxiv-mcp are free |
-| Credit card required? | No, unless you buy a SaaS key yourself (Tavily: free 1k calls/month, signup, no card) |
+| Credit card required? | No, unless you buy a SaaS key yourself (Tavily: free 1k calls/month, signup, no card; Decodo: free plan up to 10K requests, no card) |
 | Ongoing cost? | Free at the keyless tier; usage-metered only if you add paid keys |
 | Who bills? | The key vendor (e.g. Tavily, Exa), never sandraschi |
 
@@ -44,7 +44,8 @@ zero. Core search (DuckDuckGo plus Wikipedia) works with none of them.
   `GET http://127.0.0.1:11434/api/tags` answers. Install:
   `winget install Ollama.Ollama`, then `ollama pull qwen3:8b`.
 - Optional API keys: `TAVILY_API_KEY` (tavily.com), `EXA_API_KEY` (exa.ai),
-  `BRAVE_API_KEY` (brave.com/search/api). Unset = declared stub for that
+  `BRAVE_API_KEY` (brave.com/search/api), `DECODO_API_KEY`
+  (dashboard.decodo.com, free plan up to 10K requests, no card). Unset = declared stub for that
   provider only, everything else keeps working. Set on the Settings page (live, no restart) or in
   process env (wins on conflict, needs backend restart).
 
@@ -79,7 +80,7 @@ zero. Core search (DuckDuckGo plus Wikipedia) works with none of them.
 
 ## Declared doubles
 
-- Tavily or Exa without a key returns a declared stub (`configured: false` + setup hint), counted in receipts. No silent fake results anywhere.
+- Tavily, Exa, Brave or Decodo without a key returns a declared stub (`configured: false` + setup hint), counted in receipts. No silent fake results anywhere.
 - No webapp mock content: status badges and empty states are honest live data.
 
 ## Providers explained
@@ -131,6 +132,12 @@ words, an engine sends back ranked links. Receipts group these as "Web".
   counterpart to Tavily: a second index, not a second opinion. Plans: about
   $5 per 1,000 queries with a small monthly free credit. Key goes in
   `BRAVE_API_KEY`; the Settings Test button spends one `count=1` probe.
+- **Decodo** - Google SERP via paid proxy infra ([decodo.com/web-data-api/search](https://decodo.com/web-data-api/search),
+  [docs](https://help.decodo.com/docs/web-data-api-search-introduction)): sub-second
+  organic results + top stories as JSON (`POST data.decodo.com/v1/search`, Bearer token).
+  No native time filter (runs unfiltered, says so). Free plan up to 10K recurring requests,
+  no card. Key goes in `DECODO_API_KEY`; the Settings Test button spends one `limit=1` probe.
+  Same key also covers `/scrape` (future full-page breaker, not wired).
 - **Goggles** - Brave-only ranking lenses (Brave page, lenses section; no key of their
   own): prepared sets (no-Pinterest, tech-blogs boost, docs-first, academic
   boost, no-AI-farms) plus your own entries and a DIY editor. A lens takes

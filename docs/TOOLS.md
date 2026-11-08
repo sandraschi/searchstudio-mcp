@@ -11,7 +11,7 @@ Parallel fan-out, merged hits, per-provider receipts.
 | `query` | str | (required) | Search text |
 | `kinds` | str | `fleet-local,knowledge,serp` | CSV subset |
 | `providers` | str | `""` (all) | CSV allowlist, e.g. `wikipedia,tavily` |
-| `time_filter` | str | `any` | Freshness window: any/day/week/month/year. Tavily, Exa and Brave pass it natively (server-side filters), sibling takes hours, OpenSERP appends after:; DDG/Wikipedia run unfiltered and say so. Receipts carry `time_filter_applied` |
+| `time_filter` | str | `any` | Freshness window: any/day/week/month/year. Tavily, Exa and Brave pass it natively (server-side filters), sibling takes hours, OpenSERP appends after:; DDG/Decodo/Wikipedia run unfiltered and say so. Receipts carry `time_filter_applied` |
 | `limit` | int | `10` | 1..50 merged hits |
 | `mode` | `balanced` \| `any` | `balanced` | `any` = fastest kind with hits wins (receipts still full) |
 
@@ -19,6 +19,9 @@ Returns `{success, query, total, hits[], receipts[], coverage}` (`mode_winner_ki
 Hits carry `title, url, snippet, provider, kind, published, score`; paper hits
 (arxiv-mcp, arxiv-depot) also carry `server, authors[], pdf_url, categories[], paper_id`.
 Failure: `{success: False, error, error_type, suggestions}`.
+Empty-query super_search fails with validation (`nothing was searched`, never
+auto-runs) and echoes `hint_last_query` (last non-empty query this process saw,
+if any) - re-issue explicitly.
 Receipts carry `fault_kind` (`rate_limited|slow|blocked|unrelated|down|unconfigured|bug`),
 `user_message`, `what_to_do`, `retry_in` alongside the technical `error`.
 `unrelated` = the provider answered, but not one hit mentions the query (a soft

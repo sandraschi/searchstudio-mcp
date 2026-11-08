@@ -85,7 +85,7 @@ const CONFIG: Record<string, ProviderConfig> = {
       "max_results: capped at 10 per call",
       "include_answer: false, include_raw_content: false (snippets only - full pages are a Phase 3 enrichment)",
       "time_range: day / week / month / year, honored server-side",
-      "Our adapter uses basic depth (1 credit per search, not 2)",
+      "Our adapter uses basic depth (1 search credit per call, not 2)",
     ],
     cost: "Free Researcher plan (1,000 credits/month, no card). Paid from $30/month (4,000 credits), or about $0.008/credit pay-as-you-go.",
     useCases: [
@@ -98,6 +98,32 @@ const CONFIG: Record<string, ProviderConfig> = {
       "unconfigured stub when no key: fan-out continues without it",
     ],
     docsUrl: "https://docs.tavily.com",
+  },
+  decodo: {
+    name: "decodo",
+    title: "Decodo",
+    tagline:
+      "Google SERP via paid proxy infra: sub-second organic results + top stories as JSON. No native time filter (runs unfiltered, says so).",
+    keyName: "DECODO_API_KEY",
+    keyUrl: "https://dashboard.decodo.com",
+    endpoint: "POST https://data.decodo.com/v1/search",
+    auth: "Bearer token header",
+    params: [
+      "query: required (minimal adapter sends query only)",
+      "geo / gl / locale / uule / page available server-side but not sent (spike)",
+      "No time filter exists: receipt always time_filter_applied false",
+    ],
+    cost: "Free plan up to 10K recurring requests, no card. Paid tiers scale rate limits (10-200 req/s). Same key also covers /scrape, /map, /crawl.",
+    useCases: [
+      "Cheap high-volume Google SERP when Tavily credits run low",
+      "Freshness-insensitive navigational lookups (no server-side recency)",
+      "Future: /scrape as full-page breaker (JS rendering + anti-bot, not wired)",
+    ],
+    receiptNotes: [
+      "status=faulted maps to down (upstream Google gave nothing usable)",
+      "unconfigured stub when no key: fan-out continues without it",
+    ],
+    docsUrl: "https://help.decodo.com/docs/web-data-api-search-introduction",
   },
 };
 

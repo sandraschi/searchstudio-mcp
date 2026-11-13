@@ -28,6 +28,12 @@ const MANAGED_KEYS = [
     url: "https://brave.com/search/api",
     urlLabel: "brave.com/search/api",
   },
+  {
+    key: "DECODO_API_KEY",
+    desc: "Decodo Web Data API /search: Google SERP as JSON, sub-second, no card free plan",
+    url: "https://dashboard.decodo.com",
+    urlLabel: "dashboard.decodo.com, free 10K req",
+  },
 ];
 
 function KeyForm() {

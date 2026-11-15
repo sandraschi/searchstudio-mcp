@@ -7,6 +7,7 @@
 | `TAVILY_API_KEY` | (unset) | Tavily ranked search + extract, recency-native. Free 1k credits/mo; paid from $30/mo or ~$0.008/credit ([pricing](https://www.tavily.com/pricing)). Unset = declared stub |
 | `EXA_API_KEY` | (unset) | Exa neural search by meaning + page extraction. Free tier, then pay-as-you-go ([pricing](https://exa.ai/pricing)). Unset = declared stub |
 | `BRAVE_API_KEY` | (unset) | Brave independent-index search + server-side recency. ~$5/1k queries, small monthly free credit ([pricing](https://api-dashboard.search.brave.com/app/documentation)). Unset = declared stub |
+| `DECODO_API_KEY` | (unset) | Decodo Web Data API /search (Google SERP, sub-second JSON). Free plan up to 10K recurring requests, no card ([pricing](https://decodo.com/web-data-api/search)). No native time filter (runs unfiltered, says so). Unset = declared stub |
 | `OPENSERP_BASE_URL` | `http://127.0.0.1:7000` | Self-hosted OpenSERP service |
 | `ARXIV_MCP_BASE_URL` | `http://127.0.0.1:10770` | Sibling arxiv-mcp backend |
 | `SUPER_SEARCH_DATA_DIR` | `data` | SQLite health ledger location |
@@ -47,8 +48,8 @@ Both are gitignored; neither is ever returned by any API.
 
 ## Settings-page keys (no restart needed)
 
-The webapp Settings page accepts `TAVILY_API_KEY`, `EXA_API_KEY`, and
-`BRAVE_API_KEY` through password inputs. They are stored in the gitignored
+The webapp Settings page accepts `TAVILY_API_KEY`, `EXA_API_KEY`,
+`BRAVE_API_KEY`, and `DECODO_API_KEY` through password inputs. They are stored in the gitignored
 server-side file `data/provider_keys.json` (never logged, never returned by
 any API - status endpoints report set/unset + source only) and take effect
 immediately: providers resolve keys live on every call. Explicitly set

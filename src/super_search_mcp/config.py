@@ -22,7 +22,7 @@ def _env(name: str, default: str = "") -> str:
 
 # API keys the Settings page may store. Closed allowlist: the key API
 # rejects anything else, so a compromised caller cannot plant arbitrary env.
-MANAGED_KEY_NAMES = ("TAVILY_API_KEY", "EXA_API_KEY", "BRAVE_API_KEY")
+MANAGED_KEY_NAMES = ("TAVILY_API_KEY", "EXA_API_KEY", "BRAVE_API_KEY", "DECODO_API_KEY")
 KEY_FILE_NAME = "provider_keys.json"
 
 
@@ -148,6 +148,7 @@ class Settings:
     tavily_api_key: str = field(default_factory=lambda: _env("TAVILY_API_KEY"))
     exa_api_key: str = field(default_factory=lambda: _env("EXA_API_KEY"))
     brave_api_key: str = field(default_factory=lambda: _env("BRAVE_API_KEY"))
+    decodo_api_key: str = field(default_factory=lambda: _env("DECODO_API_KEY"))
     default_timeout_s: float = 20.0
     max_results: int = 50
     modelsdev_catalog_url: str = field(

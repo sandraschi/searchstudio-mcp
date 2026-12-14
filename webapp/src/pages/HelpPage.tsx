@@ -69,6 +69,10 @@ const PAGES: Array<[string, string]> = [
     "Tavily",
     "Tavily provider page: ranked search mechanics, cost, when to use it, receipt reading.",
   ],
+  [
+    "Decodo",
+    "Decodo provider page: Google SERP mechanics, free 10K plan, no native time filter, receipt reading.",
+  ],
   ["Activity", "7-day view of the SQLite attempt ledger."],
   [
     "Tools",
@@ -81,7 +85,7 @@ const PAGES: Array<[string, string]> = [
   ],
   [
     "Settings",
-    "Paste Tavily/Exa/Brave keys (server-side file, live) + Camoufox fallback switch.",
+    "Paste Tavily/Exa/Brave/Decodo keys (server-side file, live) + Camoufox fallback switch.",
   ],
   [
     "Logs",
@@ -108,8 +112,8 @@ const FIXES: Array<{ symptom: string; cause: string; fix: string }> = [
     symptom:
       '"Tavily says not configured" (receipt configured false + setup hint)',
     cause:
-      "By design since v0.1.0 (assessment 2026-09-30): Tavily/Exa/Brave without a key return a declared stub, counted in receipts. Not an error.",
-    fix: "Free key at tavily.com (1k/mo, no card). Paste it on the Settings page (active immediately, no restart) or set TAVILY_API_KEY in env and restart the backend. Keyless providers keep working meanwhile.",
+      "By design since v0.1.0 (assessment 2026-09-30): Tavily/Exa/Brave/Decodo without a key return a declared stub, counted in receipts. Not an error.",
+    fix: "Free keys: Tavily at tavily.com (1k/mo, no card), Decodo at dashboard.decodo.com (10K requests, no card). Paste on the Settings page (active immediately, no restart) or set TAVILY_API_KEY / DECODO_API_KEY in env and restart the backend. Keyless providers keep working meanwhile.",
   },
   {
     symptom: '"Wikipedia 403 errors"',
@@ -143,8 +147,8 @@ const FAQS: Array<[string, string]> = [
     "Provider attempts only: data/searchstudio.sqlite3 (SQLite WAL, attempt ledger: timestamp, provider, ok, latency, count, blocked). No corpus, no index, no user content. Keys: data/provider_keys.json (gitignored, never returned by any API). Prefs: data/preferences.json (Camoufox switch). Catalog cache: data/modelsdev_catalog.json. Delete the sqlite file to reset history; the backend recreates it.",
   ],
   [
-    "How do I add a provider key (Tavily / Exa / Brave)?",
-    "Settings page: paste into the password input, Save (writes data/provider_keys.json server-side, active on the next search, no restart), then Test (one live limit=1 call, valid/invalid verdict with latency). Or set TAVILY_API_KEY / EXA_API_KEY / BRAVE_API_KEY in process env (wins over the file, needs backend restart). Never the repo, never chat.",
+    "How do I add a provider key (Tavily / Exa / Brave / Decodo)?",
+    "Settings page: paste into the password input, Save (writes data/provider_keys.json server-side, active on the next search, no restart), then Test (one live limit=1 call, valid/invalid verdict with latency). Or set TAVILY_API_KEY / EXA_API_KEY / BRAVE_API_KEY / DECODO_API_KEY in process env (wins over the file, needs backend restart). Never the repo, never chat.",
   ],
   [
     "How do I rebuild or resync?",
@@ -164,7 +168,7 @@ const FAQS: Array<[string, string]> = [
   ],
   [
     "Which providers are free?",
-    "OpenSERP-local (needs Docker), DuckDuckGo, Wikipedia, arxiv-mcp and arxiv-depot cost nothing. Tavily, Exa and Brave need keys.",
+    "OpenSERP-local (needs Docker), DuckDuckGo, Wikipedia, arxiv-mcp and arxiv-depot cost nothing. Tavily, Exa, Brave and Decodo need keys (Tavily 1k/mo free, Decodo 10K requests free, both no card).",
   ],
   [
     "Search returned nothing. Is that real?",
@@ -257,6 +261,12 @@ const PROVIDERS: Array<{
     what: "Independent-index search API (no Google/Bing dependency): clean snippets with server-side recency (day/week/month/year), plus ranking lenses on the Brave page. The raw-ranked counterpart to Tavily when you want a second index, not a second opinion. About $5 per 1,000 queries with a small monthly free credit.",
     key: "BRAVE_API_KEY",
     url: "https://brave.com/search/api",
+  },
+  {
+    name: "Decodo",
+    what: "Google SERP via paid proxy infra (Web Data API /search): sub-second organic results + top stories as JSON. No native time filter, so it runs unfiltered and says so (receipt time_filter_applied false). Free plan up to 10K recurring requests, no card. Same key also covers /scrape (JS rendering + anti-bot, future full-page breaker, not wired yet).",
+    key: "DECODO_API_KEY (free 10K req, no card)",
+    url: "https://help.decodo.com/docs/web-data-api-search-introduction",
   },
 ];
 
@@ -564,6 +574,10 @@ export default function HelpPage() {
                   [
                     "BROWSER_MCP_URL",
                     "Camoufox fallback bridge (default http://127.0.0.1:10780). Empty = hard off, wins over Settings.",
+                  ],
+                  [
+                    "DECODO_API_KEY",
+                    "Decodo Google SERP. Unset = declared stub. Free 10K requests, no card.",
                   ],
                 ].map(([k, v]) => (
                   <tr key={k} className="border-b border-zinc-800/50">

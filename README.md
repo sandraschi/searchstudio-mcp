@@ -76,7 +76,7 @@ CapSolver, 2Captcha, CapMonster, nodriver. Full writeup: Help page, Defenses tab
 
 ## What You Can Do
 
-- Search the web (OpenSERP, DuckDuckGo, optional Tavily/Exa/Brave), Wikipedia and
+- Search the web (OpenSERP, DuckDuckGo, optional Tavily/Exa/Brave/Decodo), Wikipedia and
   preprints across 7 servers with one query, in parallel
 - Read paper hits as cards: title toggles the abstract, Full text loads inline,
   PDF when available, handoff to the arxiv-mcp webapp for depot save and citations
@@ -99,7 +99,7 @@ CapSolver, 2Captcha, CapMonster, nodriver. Full writeup: Help page, Defenses tab
 
 | Works today | Planned |
 |---|---|
-| Parallel search across 9 providers with receipts and a coverage line | Search by field: places, academic databases, your own repos, news |
+| Parallel search across 10 providers with receipts and a coverage line | Search by field: places, academic databases, your own repos, news |
 | Fault reporting per the fleet standard, including junk detection (`unrelated`) | Reading full pages, not just snippets |
 | Relevance-ranked merge | Research workflows on top (first: a skill builder) |
 | Date filters, provider health, self-test | Reading full pages, not just snippets |
@@ -177,7 +177,7 @@ zero; see [docs/ONBOARDING.md](docs/ONBOARDING.md) for setup):
 - browser-mcp on `:10780`: only for the authorized breaker chain when a
   provider shows a bot wall (off in Settings or via empty `BROWSER_MCP_URL`)
 - Chat page only: Ollama on `:11434` with any chat model
-- Keys (all optional): `TAVILY_API_KEY` / `EXA_API_KEY` add providers;
+- Keys (all optional): `TAVILY_API_KEY` / `EXA_API_KEY` / `DECODO_API_KEY` add providers;
   `BRAVE_API_KEY` goes live: independent-index search with server-side recency
 
 ## Bugs

@@ -7,6 +7,7 @@ from .arxiv_depot import ArxivDepotProvider
 from .arxiv_local import ArxivMcpProvider
 from .brave import BraveProvider
 from .ddg import DuckDuckGoProvider
+from .decodo import DecodoProvider
 from .exa import ExaProvider
 from .modelsdev import ModelsDevProvider
 from .openserp import OpenSerpProvider
@@ -15,7 +16,7 @@ from .wikipedia import WikipediaProvider
 
 
 def build_providers(settings) -> list:
-    """Phase 1 providers. Keyless always active; Tavily/Exa/Brave degrade to stubs.
+    """Phase 1 providers. Keyless always active; Tavily/Exa/Brave/Decodo degrade to stubs.
 
     SaaS keys resolve live per call (env wins, UI-stored file second), so
     keys entered in Settings take effect without a backend restart.
@@ -23,6 +24,7 @@ def build_providers(settings) -> list:
     tavily_key, _ = resolve_key(settings, "TAVILY_API_KEY")
     exa_key, _ = resolve_key(settings, "EXA_API_KEY")
     brave_key, _ = resolve_key(settings, "BRAVE_API_KEY")
+    decodo_key, _ = resolve_key(settings, "DECODO_API_KEY")
     from ..goggles import enabled_goggle_urls
 
     goggles = enabled_goggle_urls(settings.data_dir)
@@ -45,4 +47,5 @@ def build_providers(settings) -> list:
         TavilyProvider(api_key=tavily_key, timeout_s=settings.default_timeout_s),
         ExaProvider(api_key=exa_key, timeout_s=settings.default_timeout_s),
         BraveProvider(api_key=brave_key, timeout_s=settings.default_timeout_s, goggles=goggles),
+        DecodoProvider(api_key=decodo_key, timeout_s=settings.default_timeout_s),
     ]

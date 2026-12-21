@@ -33,6 +33,11 @@ logger = logging.getLogger("searchstudio")
 
 _READ_ONLY = {"readOnlyHint": True, "openWorldHint": True}
 
+# Process-global last-query hint (never auto-run). Empty-query calls fail
+# with validation and echo this back as `hint_last_query` so a sloppy caller
+# can re-issue explicitly. Hint only: cross-client, no isolation, may be stale.
+_LAST_SEARCH: dict = {}
+
 
 def _db_path():
     from pathlib import Path
@@ -87,8 +92,8 @@ async def searchops(
     tool with operation="super_search" and the rest as query.
 
     Fans out across fleet-local knowledge (arxiv-mcp), curated sources
-    (Wikipedia), and web search (OpenSERP-local, DuckDuckGo, Tavily) in
-    parallel, merges by kind priority (local first), and reports one receipt
+    (Wikipedia), and web search (OpenSERP-local, DuckDuckGo, Tavily, Exa,
+    Brave, Decodo) in parallel, merges by kind priority (local first), and reports one receipt
     per provider - dead pipes are skipped AND reported, never silent zeros.
 
     Args:
@@ -96,9 +101,9 @@ async def searchops(
         query: Search text. Required for super_search.
         kinds: CSV subset of fleet-local,knowledge,serp (default all).
         providers: CSV provider allowlist, e.g. "wikipedia,tavily". Empty = all.
-        time_filter: any (default) | day | week | month | year. Tavily passes
-            it natively, the sibling takes hours, OpenSERP appends an after:
-            operator; DuckDuckGo and Wikipedia run unfiltered and say so.
+        time_filter: any (default) | day | week | month | year. Tavily, Exa and Brave pass
+            it natively (server-side filters), sibling takes hours, OpenSERP appends an after:
+            operator; DuckDuckGo, Decodo and Wikipedia run unfiltered and say so.
             Every receipt carries time_filter_applied.
         limit: Max merged hits, 1..50 (default 10). Documented cap.
         mode: balanced (merged best-of-all, default) | any (fastest kind
@@ -112,7 +117,10 @@ async def searchops(
         EXTERNAL_FAULT_TRANSPARENCY.md); coverage is the one-line what-was-searched summary.
         provider_health: {providers[]} rolling scoreboard + configured flags.
         self_test: {matrix[]} 3 canonical probes x providers with receipts.
-        Failures: {success False, error, error_type, suggestions}.
+        Failures: {success False, error, error_type, suggestions}. Empty-query
+        super_search fails with validation and echoes `hint_last_query`
+        (last non-empty query this process saw, if any) - re-issue explicitly,
+        never auto-run.
     """
     providers_all = build_providers(settings)
     names = {p.name for p in providers_all}
@@ -120,12 +128,37 @@ async def searchops(
     try:
         if operation == "super_search":
             if not query.strip():
-                return {
+                payload: dict = {
                     "success": False,
-                    "error": "query is required for super_search",
+                    "error": (
+                        "query is required for super_search "
+                        "(empty query received, nothing was searched)"
+                    ),
                     "error_type": "validation",
-                    "suggestions": ["Pass a non-empty query string."],
+                    "suggestions": [
+                        "Pass a non-empty query string and re-issue the call."
+                    ],
                 }
+                if _LAST_SEARCH.get("query"):
+                    payload["hint_last_query"] = dict(_LAST_SEARCH)
+                    last_q = _LAST_SEARCH["query"]
+                    payload["suggestions"].append(
+                        f"Last query this process saw was '{last_q}' - "
+                        "re-issue it explicitly if that is what you meant; "
+                        "it was NOT re-run."
+                    )
+                return payload
+            _LAST_SEARCH.clear()
+            _LAST_SEARCH.update(
+                {
+                    "query": query.strip(),
+                    "kinds": kinds,
+                    "providers": providers,
+                    "limit": min(max(limit, 1), 50),
+                    "mode": mode,
+                    "time_filter": time_filter,
+                }
+            )
             result: FanoutResult = await _fanout.fanout(
                 providers_all,
                 query,

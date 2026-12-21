@@ -78,6 +78,19 @@ without a key.
 to Tavily: a second index, not a second opinion. Same declared-stub
 contract without a key (`BRAVE_API_KEY`).
 
+### decodo — Google SERP via paid proxy infra
+
+[Decodo Web Data API /search](https://decodo.com/web-data-api/search)
+([docs](https://help.decodo.com/docs/web-data-api-search-introduction)):
+sub-second Google organic results + top stories as JSON
+(`POST https://data.decodo.com/v1/search`, Bearer token). No native time
+filter (runs unfiltered, says so); geo targeting via `geo`/`gl`/`locale`
+is available but not sent by the adapter (spike keeps the minimal query).
+Same key also covers `/scrape` (JS rendering + anti-bot, a future
+full-page breaker), `/map`, `/crawl`. Free plan up to 10K recurring
+requests, no card. Key: `DECODO_API_KEY`. Without it: declared stub,
+everything else keeps working.
+
 ### goggles — your ranking lens on Brave (Brave page, lenses section)
 
 Goggles are Brave's per-request reranking rules (`$boost`, `$downrank`,
@@ -94,7 +107,7 @@ raw. Needs the Brave key to matter; without it the page says so.
 
 - One question, best effort: defaults (everything).
 - Entities/history: knowledge first.
-- Fresh news: serp, Tavily/Exa/Brave if keyed, `mode=any`, re-run over hours.
+- Fresh news: serp, Tavily/Exa/Brave/Decodo if keyed, `mode=any`, re-run over hours.
 - Papers: preprint search for the world's new work, paper library for yours.
 - Forums/lived experience: DuckDuckGo carries what ranked APIs filter out.
 - Paranoid verification: same query twice with different provider pairs;

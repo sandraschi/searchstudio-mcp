@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import sys
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -26,13 +27,19 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    # Fleet transport contract: MCP_TRANSPORT=http selects the HTTP backend and
+    # MCP_PORT its port (the .mcpb pack's launch check relies on both). An
+    # explicit --stdio still wins.
+    if not args.stdio and os.getenv("MCP_TRANSPORT", "").strip().lower() == "http":
+        args.serve = True
+
     if args.serve:
         import uvicorn
 
         from .backend import build_app
         from .config import settings
 
-        port = args.port or settings.backend_port
+        port = args.port or int(os.getenv("MCP_PORT", "") or 0) or settings.backend_port
         uvicorn.run(build_app(), host="127.0.0.1", port=port, log_level="info", access_log=False)
         return 0
 

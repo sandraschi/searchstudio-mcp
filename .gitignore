@@ -26,6 +26,7 @@ gen/
 dist/
 build/
 *.spec
+!searchstudio-mcp-backend.spec
 *.exe
 *.mcpb
 
@@ -38,6 +39,7 @@ mcpb/dist/
 # Tauri resources (PyInstaller binaries - gitignored, bundled at build)
 native/resources/*.exe
 native/binaries/*.exe
+webapp/src-tauri/binaries/
 
 # Data / DB
 data/
@@ -78,3 +80,6 @@ test-results/
 # editor and agent backup files
 *.bak-*
 *.bak_*
+
+# Installer test output
+cua-reports/

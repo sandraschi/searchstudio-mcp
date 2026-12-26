@@ -38,11 +38,24 @@ export function useBackendStatus(): "up" | "down" | "checking" {
   const [status, setStatus] = useState<"up" | "down" | "checking">("checking");
   useEffect(() => {
     let live = true;
-    apiGet<{ success: boolean }>("/api/health")
-      .then(() => live && setStatus("up"))
-      .catch(() => live && setStatus("down"));
+    let timer: number | undefined;
+    // Keep asking: the desktop app's own backend needs some seconds to start.
+    const check = async () => {
+      let up = false;
+      try {
+        await apiGet<{ success: boolean }>("/api/health");
+        up = true;
+      } catch {
+        // reported as "down" below
+      }
+      if (!live) return;
+      setStatus(up ? "up" : "down");
+      timer = window.setTimeout(check, up ? 15000 : 3000);
+    };
+    void check();
     return () => {
       live = false;
+      window.clearTimeout(timer);
     };
   }, []);
   return status;

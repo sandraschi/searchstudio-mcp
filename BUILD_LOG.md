@@ -34,5 +34,11 @@ log failures and fixes here).
 - The data folder was relative to the working directory; the bundled backend uses
   `%LOCALAPPDATA%\com.sandraschi.searchstudio\data`.
 - The sidebar checked the backend once and stayed red while it was still starting; it now keeps checking.
+- Windows Sandbox, first start: the dashboard asked the backend once, while it was still starting, and kept saying
+  "Backend unreachable". Reads now wait up to a minute for the bundled backend.
+- The Settings page called `/api/...` without the backend's address. In the app, keys could not be saved, tested or
+  removed, and the browser fallback could not be switched.
+- The installer test looks for a text that needs data from the backend; the sidebar light is below the fold in a small
+  window.
 - The repo's own copy of the pack script started `__main__.py` as a file, which cannot work with relative imports. The
   shared fleet script is used instead.

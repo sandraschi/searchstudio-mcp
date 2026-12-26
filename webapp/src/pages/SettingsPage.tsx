@@ -1,6 +1,6 @@
 import { Settings } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { apiGet } from "@/api/client";
+import { apiGet, apiUrl } from "@/api/client";
 import { discoverLlm } from "@/lib/ollama";
 
 interface KeyStatus {
@@ -58,7 +58,7 @@ function KeyForm() {
     setError("");
     setMsg("");
     try {
-      const resp = await fetch("/api/provider-keys", {
+      const resp = await fetch(apiUrl("/api/provider-keys"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, key: value }),
@@ -77,7 +77,7 @@ function KeyForm() {
     setError("");
     setMsg(`Testing ${name}…`);
     try {
-      const resp = await fetch("/api/provider-keys/test", {
+      const resp = await fetch(apiUrl("/api/provider-keys/test"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name }),
@@ -107,7 +107,7 @@ function KeyForm() {
     setMsg("");
     try {
       const resp = await fetch(
-        `/api/provider-keys?name=${encodeURIComponent(name)}`,
+        apiUrl(`/api/provider-keys?name=${encodeURIComponent(name)}`),
         {
           method: "DELETE",
         },
@@ -232,7 +232,7 @@ function FallbackToggle() {
   async function toggle(next: boolean) {
     setError("");
     try {
-      const resp = await fetch("/api/settings/fallbacks", {
+      const resp = await fetch(apiUrl("/api/settings/fallbacks"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ browser_fallback: next }),

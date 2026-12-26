@@ -57,16 +57,41 @@ export interface ProviderInfo {
   configured: boolean;
 }
 
+// VITE_API_BASE is empty in dev (Vite proxies /api + /skill to :11226).
+// Tauri production builds set it to the bundled backend (port 11350) since there is
+// no dev proxy inside the desktop shell; the backend CORS-allows it.
+const BASE = import.meta.env.VITE_API_BASE ?? "";
+
+export const apiUrl = (path: string): string =>
+  path.startsWith("/api/") || path.startsWith("/skill/")
+    ? `${BASE}${path}`
+    : path;
+
+// The desktop app shows its window some seconds before its backend answers.
+const START_LIMIT_MS = 60000;
+const openedAt = Date.now();
+let reached = false;
+
+async function fetchWhenStarted(
+  url: string,
+  init: RequestInit,
+): Promise<Response> {
+  for (;;) {
+    try {
+      const resp = await fetch(url, init);
+      reached = true;
+      return resp;
+    } catch (e) {
+      const starting =
+        BASE !== "" && !reached && Date.now() - openedAt < START_LIMIT_MS;
+      if (!starting) throw e;
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
+  }
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  // VITE_API_BASE is empty in dev (Vite proxies /api + /skill to :11226).
-  // Tauri production builds set it to the bundled backend (port 11350) since there is
-  // no dev proxy inside the desktop shell; the backend CORS-allows it.
-  const base = import.meta.env.VITE_API_BASE ?? "";
-  const url =
-    path.startsWith("/api/") || path.startsWith("/skill/")
-      ? `${base}${path}`
-      : path;
-  const resp = await fetch(url, {
+  const resp = await fetchWhenStarted(apiUrl(path), {
     headers: { "Content-Type": "application/json" },
     ...init,
   });

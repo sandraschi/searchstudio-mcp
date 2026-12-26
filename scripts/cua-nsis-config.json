@@ -10,7 +10,7 @@
   "request_log_path": "/api/request-log",
   "window_title_re": "SearchStudio",
   "nsis_glob": "webapp/src-tauri/target/release/bundle/nsis/SearchStudio_*_x64-setup.exe",
-  "bridge_ok_text": "backend up",
+  "bridge_ok_text": "Complete provider setup",
   "uninstall_registry_filter": "*SearchStudio*",
   "nav_must_include": ["Dashboard", "Providers", "Settings", "Help"]
 }

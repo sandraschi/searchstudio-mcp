@@ -14,6 +14,8 @@
   clean PC
 - The backend light in the sidebar was checked once at page load and stayed red when the backend
   started later; it now keeps checking
+- Desktop app: the dashboard waits for its backend instead of reporting "Backend unreachable"
+- Desktop app: keys and the browser fallback can be changed on the Settings page
 - `/api/health` reported version 0.1.0
 
 ## [0.2.0] - 2026-10-23

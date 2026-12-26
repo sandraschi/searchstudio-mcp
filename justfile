@@ -29,9 +29,10 @@ ci: lint type-check test
 mcpb-pack:
     pwsh.exe -NoProfile -ExecutionPolicy Bypass -File scripts/mcpb-pack.ps1
 
-# Desktop shell: webapp (Tauri API base baked in) + NSIS bundle.
-# Backend stays separate: start it first (`just serve`), the shell degrades
-# gracefully when :11226 is down.
+# Windows installer: webapp, bundled backend and desktop shell.
 tauri-build:
-    cd webapp && $env:VITE_API_BASE = 'http://127.0.0.1:11226'; bun run build
-    cd webapp/src-tauri && cargo tauri build --bundles nsis
+    pwsh.exe -NoProfile -ExecutionPolicy Bypass -File webapp/src-tauri/build.ps1
+
+# Install, click through and uninstall the built installer (needs a desktop session).
+cua-nsis-test:
+    uv run --no-sync --with pywinauto python scripts/cua-smoke.py

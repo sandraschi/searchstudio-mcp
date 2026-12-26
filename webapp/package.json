@@ -1,7 +1,7 @@
 {
 	"name": "searchstudio-webapp",
 	"private": true,
-	"version": "0.1.0",
+	"version": "0.2.1",
 	"type": "module",
 	"scripts": {
 		"dev": "vite --port 11225 --host 127.0.0.1 --strictPort",

@@ -1,0 +1,16 @@
+{
+  "product_name": "SearchStudio",
+  "install_dir": "%LOCALAPPDATA%\\SearchStudio",
+  "operator_exe": "searchstudio.exe",
+  "backend_process_names": ["searchstudio", "searchstudio-mcp-backend"],
+  "backend_port": 11350,
+  "health_path": "/api/health",
+  "diagnostics_path": "/api/health",
+  "feature_smoke_path": "/api/providers",
+  "request_log_path": "/api/request-log",
+  "window_title_re": "SearchStudio",
+  "nsis_glob": "webapp/src-tauri/target/release/bundle/nsis/SearchStudio_*_x64-setup.exe",
+  "bridge_ok_text": "backend up",
+  "uninstall_registry_filter": "*SearchStudio*",
+  "nav_must_include": ["Dashboard", "Providers", "Settings", "Help"]
+}

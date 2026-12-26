@@ -12,6 +12,7 @@ from typing import Protocol
 
 import httpx
 
+from .. import __version__
 from ..models import ProviderReceipt, SearchHit
 
 
@@ -72,7 +73,7 @@ def _now_ms() -> int:
 
 
 def _client(
-    timeout_s: float = 20.0, user_agent: str = "searchstudio-mcp/0.1.0"
+    timeout_s: float = 20.0, user_agent: str = f"searchstudio-mcp/{__version__}"
 ) -> httpx.AsyncClient:
     return httpx.AsyncClient(
         timeout=httpx.Timeout(timeout_s, connect=8.0),

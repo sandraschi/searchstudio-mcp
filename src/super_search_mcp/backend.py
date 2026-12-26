@@ -18,10 +18,12 @@ from starlette.middleware.cors import CORSMiddleware
 from starlette.responses import JSONResponse
 from starlette.routing import Route
 
+from . import __version__
 from . import fanout as _fanout
 from .config import settings
 from .db import _connect
 from .providers import build_providers
+from .request_log import LOG_PATH, RequestLogMiddleware, request_log
 from .server import lifespan, mcp
 
 logger = logging.getLogger("searchstudio")
@@ -42,7 +44,7 @@ async def health(request):
         {
             "success": True,
             "service": "searchstudio-mcp",
-            "version": "0.1.0",
+            "version": __version__,
             "configured": any(_configured_map().values()),
             "authenticated": True,  # no user auth on this plane; provider keys are server-side
             "db": "ok" if db_ok is True else f"error: {db_ok}",
@@ -377,6 +379,7 @@ def build_app() -> Starlette:
     routes = [
         Route("/api/health", health),
         Route("/api/capabilities", capabilities),
+        Route(LOG_PATH, request_log),
         Route("/api/skills", skills),
         Route("/skill/{name}", skill_content),
         Route("/api/search", api_search),
@@ -406,5 +409,6 @@ def build_app() -> Starlette:
         allow_methods=["GET", "POST", "DELETE"],
         allow_headers=["*"],
     )
+    app.add_middleware(RequestLogMiddleware)
     app.mount("/mcp", _mcp_http)
     return app

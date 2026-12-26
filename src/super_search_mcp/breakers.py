@@ -35,6 +35,7 @@ from collections.abc import Callable
 
 import httpx
 
+from . import __version__
 from .models import SearchHit
 
 
@@ -47,7 +48,7 @@ def _client(timeout_s: float = 20.0) -> httpx.AsyncClient:
     # it here would cycle through providers/__init__ -> ddg -> breakers.
     return httpx.AsyncClient(
         timeout=httpx.Timeout(timeout_s, connect=8.0),
-        headers={"User-Agent": "searchstudio-mcp/0.1.0"},
+        headers={"User-Agent": f"searchstudio-mcp/{__version__}"},
         follow_redirects=True,
     )
 

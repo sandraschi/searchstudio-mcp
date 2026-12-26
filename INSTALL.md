@@ -41,11 +41,10 @@ Or manually:
 3. Open Claude Desktop → drag the file onto the window
    *Or*: Settings → MCP Servers → Install from file
 
-Desktop shell (optional): the same release page has
-`SearchStudio_*_x64-setup.exe` (current-user install, no admin). It is a shell
-for the webapp only — start the backend first (`just start` from a clone, or
-`python -m super_search_mcp --serve --port 11226`), then open the app. Without
-a backend it shows backend-down and waits.
+Desktop app (optional): the same release page has `searchstudio-mcp-0.2.1-setup.exe`
+(current-user install, no admin). It contains the webapp and its backend; no Python or
+separate start is needed. It is **not code-signed**: Windows SmartScreen shows a warning,
+choose *More info* > *Run anyway*. Its backend listens on port 11350 while the app is open.
 
 ## Option B - mcpb CLI
 

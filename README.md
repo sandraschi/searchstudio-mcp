@@ -117,14 +117,13 @@ Claude Desktop (Windows) one-click:
 irm https://github.com/sandraschi/searchstudio-mcp/releases/latest/download/install.ps1 | iex
 ```
 
-Desktop app (Windows, no admin): download `SearchStudio_*_x64-setup.exe` from the
-same release page. It installs a desktop shell for the webapp; start the backend
-first (`just start` or `python -m super_search_mcp --serve`), the shell shows
-backend-down gracefully until then.
+Desktop app (Windows, no admin): download `searchstudio-mcp-0.2.1-setup.exe` from the
+[latest release](https://github.com/sandraschi/searchstudio-mcp/releases/latest). It contains
+the webapp and its backend, so no Python is needed. The installer is **not code-signed**:
+Windows SmartScreen shows a warning, choose *More info* > *Run anyway*.
 
 The `.mcpb` registers the MCP server in Claude Desktop only and does not
-install the webapp (infrastructure tier: no NSIS installer, webapp is for
-diagnostics). Other clients: [INSTALL.md](INSTALL.md) Option C
+install the webapp. Other clients: [INSTALL.md](INSTALL.md) Option C
 (`uvx --from git+https://github.com/sandraschi/searchstudio-mcp` style
 manual config). No API keys are needed to start: OpenSERP (with Docker),
 DuckDuckGo and Wikipedia work without any account.
@@ -185,7 +184,7 @@ zero; see [docs/ONBOARDING.md](docs/ONBOARDING.md) for setup):
 Bug reports and feature requests go to [GitHub Issues](../../issues) using the
 issue forms (a bug report needs version + reproducer, no exceptions).
 GitHub is also where PRs happen; questions belong in
-[Discussions](../../discussions). Never post secrets or API keys — redact and
+[Discussions](../../discussions). Never post secrets or API keys - redact and
 rotate first; security-sensitive reports go through a
 [private advisory](../../security/advisories/new).
 

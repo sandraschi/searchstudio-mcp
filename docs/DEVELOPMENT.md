@@ -37,7 +37,13 @@ just fmt       # autofix both
 just type-check # pyright src + tsc
 just ci        # full local gate (mirrors CI)
 just mcpb-pack # Claude Desktop bundle
+just tauri-build   # Windows installer with the bundled backend (needs Rust, Node, PowerShell 7)
+just cua-nsis-test # installs, clicks through and uninstalls it (needs a desktop session)
 ```
+
+`run_server.py` is the entry point of the bundled backend. Its port (11350) stands in
+`webapp/src-tauri/src/backend.rs` and `scripts/cua-nsis-config.json`; the build stops if they
+differ. Build problems and their fixes are recorded in [BUILD_LOG.md](../BUILD_LOG.md).
 
 ## Code Standards
 

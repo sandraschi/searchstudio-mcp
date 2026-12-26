@@ -24,6 +24,7 @@ health ledger (SQLite WAL, advisory writes) + receipts per provider
 ## Ports and protocols
 
 - Backend **11226**: Starlette REST (`/api/*`) + MCP streamable HTTP (`/mcp`, lifespan-shared).
+- Installed desktop app: its own bundled backend on **11350**, so both can run together.
 - Frontend **11225**: Vite dev (proxy `/api`, `/skill` → backend) or `dist/` build.
 - MCP stdio: full in-process functionality (no daemon needed); SQLite-WAL tolerates concurrent stdio + HTTP writers.
 

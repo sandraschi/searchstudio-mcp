@@ -1,5 +1,21 @@
 # Changelog - SearchStudio
 
+## [0.2.1] - 2026-12-26
+
+### Added
+- The Windows installer contains the backend: no Python and no separate start needed. It uses its
+  own port (11350), so it runs beside a source checkout (11226), and keeps its data in
+  `%LOCALAPPDATA%\com.sandraschi.searchstudio\data`
+- The bundled backend exe is also a stdio MCP server
+- `GET /api/request-log`, used by the installer test
+
+### Fixed
+- Claude Desktop extension: the bundle shipped without its dependencies and could not start on a
+  clean PC
+- The backend light in the sidebar was checked once at page load and stayed red when the backend
+  started later; it now keeps checking
+- `/api/health` reported version 0.1.0
+
 ## [0.2.0] - 2026-10-23
 
 ### Added

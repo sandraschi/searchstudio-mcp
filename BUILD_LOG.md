@@ -25,3 +25,14 @@ log failures and fixes here).
   (window "SearchStudio" up), silent uninstall clean. Backend was down during
   the test - the shell showed its backend-down state, as designed.
 - Repro: `just tauri-build` (recipe added to justfile).
+
+## 2026-12-26 - v0.2.1
+
+- The 0.2.0 installer held only the window and needed a backend started by hand. The backend is now frozen with
+  PyInstaller (`searchstudio-mcp-backend.spec`, `run_server.py`), embedded, started and stopped by the app, on its own
+  port 11350 (registered as `searchstudio-mcp-native`).
+- The data folder was relative to the working directory; the bundled backend uses
+  `%LOCALAPPDATA%\com.sandraschi.searchstudio\data`.
+- The sidebar checked the backend once and stayed red while it was still starting; it now keeps checking.
+- The repo's own copy of the pack script started `__main__.py` as a file, which cannot work with relative imports. The
+  shared fleet script is used instead.

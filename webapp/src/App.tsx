@@ -22,6 +22,7 @@ export default function App() {
         <Route path="brave" element={<ProviderPage name="brave" />} />
         <Route path="exa" element={<ProviderPage name="exa" />} />
         <Route path="tavily" element={<ProviderPage name="tavily" />} />
+        <Route path="decodo" element={<ProviderPage name="decodo" />} />
         <Route path="activity" element={<ActivityPage />} />
         <Route path="tools" element={<ToolsPage />} />
         <Route path="skills" element={<SkillsPage />} />

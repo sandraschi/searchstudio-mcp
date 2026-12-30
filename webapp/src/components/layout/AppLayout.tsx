@@ -25,6 +25,7 @@ const NAV = [
   { to: "/brave", label: "Brave", icon: Globe },
   { to: "/exa", label: "Exa", icon: Sparkles },
   { to: "/tavily", label: "Tavily", icon: Crosshair },
+  { to: "/decodo", label: "Decodo", icon: Globe },
   { to: "/activity", label: "Activity", icon: Activity },
   { to: "/tools", label: "Tools", icon: Wrench },
   { to: "/skills", label: "Skills", icon: GraduationCap },
